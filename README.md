@@ -57,9 +57,9 @@ Especialista em **plataformas de containers**, com foco em **Red Hat OpenShift e
 
 ```mermaid
 flowchart LR
-    subgraph AUT["Automação de Rede (AAP 2.6)"]
-        AAP["Ansible Automation Platform"] -->|backup de configuração| SW["600 switches<br/>400 Huawei · 200 Cisco"]
-        AAP -->|aplicação de ACLs| SW
+    subgraph GITOPS["GitOps multicloud"]
+        ARGO["Argo CD"] --> VEL["Backups com Velero"]
+        VEL --> K8S["Azure AKS · AWS EKS"]
     end
     subgraph OCP["Plataforma OpenShift 4.x"]
         MIG["Migração entre clusters<br/>(GMUD)"] --> CL["Clusters OpenShift"]
@@ -67,9 +67,9 @@ flowchart LR
         CL --> OBS["Observabilidade<br/>Dynatrace · Grafana · Zabbix"]
         CL --> SEC["Hardening<br/>etcd · LDAP · SCC"]
     end
-    subgraph GITOPS["GitOps multicloud"]
-        ARGO["Argo CD"] --> VEL["Backups com Velero"]
-        VEL --> K8S["Azure AKS · AWS EKS"]
+    subgraph AUT["Automação de Rede (AAP 2.6)"]
+        AAP["Ansible Automation Platform"] -->|backup de configuração| SW["600 switches<br/>400 Huawei · 200 Cisco"]
+        AAP -->|aplicação de ACLs| SW
     end
 ```
 
